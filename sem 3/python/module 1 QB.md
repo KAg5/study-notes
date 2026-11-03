@@ -1205,4 +1205,441 @@ Here, `display()` is an instance method defined inside the `Student` class and c
 
 ## 6. Conclusion
 
-Functions and methods are important building blocks of Python programming. A function is generally called independently by its name, whereas a method is associated with an object or class and is commonly accessed using dot notation. Both improve code organization, readability, and reusability.
+Functions and methods are important building blocks of Python programming. A function is generally called independently by its name, whereas a method is associated with an object or class and is commonly accessed using dot notation. Both improve code organization, readability, and reusability
+
+
+# Pass by Object Reference in Python (8 Marks)
+
+## Introduction (1 Mark)
+
+Pass by Object Reference is the mechanism in Python in which a function receives a reference to the object rather than a copy of the object. Python passes references to objects as function arguments, so the effect of changes depends on whether the object is mutable or immutable.
+
+SYIT Semester III– PYTHON PROGRAMMING (1)(1).pdf
+
+## Main Content (7 Marks)
+
+### 1. Python's Argument-Passing Mechanism
+
+- Python follows pass by object reference.
+    
+- When a function is called, the argument supplies a reference to the object.
+    
+- The function parameter refers to the same object passed by the caller.
+    
+- Therefore, the function does not automatically receive an independent copy of the object.
+    
+
+### 2. Parameters and Arguments
+
+- Parameters are variables that receive values in a function definition.
+    
+- Arguments are the actual values supplied when calling a function.
+    
+
+Example:
+
+```
+def add(a, b):    print(a + b)add(10, 20)
+```
+
+Here, `a` and `b` are parameters, while `10` and `20` are arguments.
+
+Output:
+
+```
+30
+```
+
+### 3. Passing Mutable Objects
+
+Mutable objects, such as lists, can be modified after creation. When a mutable object is passed to a function, the function can modify the same object through its parameter.
+
+Example:
+
+```
+def modify(lst):    lst.append(100)numbers = [10, 20, 30]modify(numbers)print(numbers)
+```
+
+Output:
+
+```
+[10, 20, 30, 100]
+```
+
+Explanation: The parameter `lst` refers to the same list as `numbers`. Therefore, appending `100` inside the function changes the original list.
+
+### 4. Passing Immutable Objects
+
+Immutable objects, such as integers, cannot be modified after creation. If a function parameter is reassigned to a new value, the original variable outside the function remains unchanged.
+
+Example:
+
+```
+def change(x):    x = 50num = 10change(num)print(num)
+```
+
+Output:
+
+```
+10
+```
+
+Explanation: The assignment `x = 50` makes `x` refer to a different object. It does not change the original integer object or the variable `num`.
+
+### 5. Memory Representation
+
+The following diagram illustrates how a function parameter can refer to the same mutable object as the original variable.
+
+```
+Before Function Call:
+
+numbers ──────► [10, 20, 30]
+
+During Function Call:
+
+numbers ──────► [10, 20, 30]
+                      ▲
+lst ──────────────────┘
+
+After lst.append(100):
+
+numbers ──────► [10, 20, 30, 100]
+                      ▲
+lst ──────────────────┘
+```
+
+Explanation: Both variables refer to the same list object. Hence, changes made to the list through `lst` are visible through `numbers`.
+
+### 6. Important Characteristics
+
+1. Reference Passing: The function receives a reference to the object, not a copy of the object.
+    
+2. Mutable Objects: Changes to the object's contents can affect the original object.
+    
+3. Immutable Objects: Their values cannot be modified in place.
+    
+4. Reassignment: Assigning a new object to a parameter does not reassign the caller's variable.
+    
+5. Memory Efficiency: Passing a reference avoids automatically copying the entire object.
+    
+
+## Conclusion (1 Mark)
+
+Python's pass-by-object-reference mechanism allows functions to access objects through references. The effect of a function call depends on whether the object is modified or the parameter is reassigned.
+
+## Quick Memory Revision
+
+Remember this sequence for the exam:
+
+Reference → Parameters and Arguments → Mutable → Immutable → Memory Representation → Characteristics
+
+- Mutable: Changes may affect the original object.
+    
+- Immutable: The value cannot be changed in place.
+    
+- Reassignment: The caller's variable remains unchanged.
+
+
+# Recursive Function in Python (8 Marks)
+
+## Introduction (1 Mark)
+
+A recursive function is a function that calls itself to solve a problem by breaking it into smaller subproblems. It continues calling itself until a base condition is reached, which stops further recursive calls.
+
+## Main Content
+
+### 1. Recursive Function to Calculate Factorial
+
+The factorial of a positive integer \(n\) is the product of all positive integers from \(1\) to \(n\).
+
+\[ n! = n \times (n-1) \times \cdots \times 1 \]
+
+For example, \(5! = 5 \times 4 \times 3 \times 2 \times 1 = 120\).
+
+Python Program:
+
+```
+def factorial(n):    
+if n == 0 or n == 1:       
+ return 1   
+  else:       
+   return n * factorial(n - 1)num = 5print("Factorial =", factorial(num))
+```
+
+Output:
+
+```
+Factorial = 120
+```
+
+### 2. Explanation of the Program
+
+1. Function Definition: `factorial(n)` defines a function that accepts an integer `n`.
+    
+2. Base Condition: `if n == 0 or n == 1` checks whether `n` is 0 or 1. In either case, the factorial is 1.
+    
+3. Recursive Call: `factorial(n - 1)` calls the same function with a smaller value.
+    
+4. Multiplication: `n * factorial(n - 1)` multiplies the current number by the factorial of the previous number.
+    
+5. Termination: When `n` reaches 1 or 0, the base condition stops further recursive calls.
+    
+
+### 3. How Recursion Works
+
+When `factorial(5)` is called, the function calls itself with decreasing values until the base condition is reached.
+
+Step 1: Recursive calls
+
+![[Pasted image 20261103213433.png]]
+
+Step 2: Returning the results
+
+After reaching the base condition, the function returns the results in reverse order.
+
+![[Pasted image 20261103213448.png]]
+
+### Recursion flow
+
+`factorial(5)`
+
+`5 × factorial(4)`
+
+`4 × factorial(3)`
+
+`3 × factorial(2)`
+
+`factorial(1) = 1` — Base condition
+
+The results return upward: 1 → 2 → 6 → 24 → 120.
+
+### 4. Important Characteristics of Recursion
+
+1. Self-calling: A recursive function calls itself.
+    
+2. Base condition: It stops the recursive calls.
+    
+3. Recursive case: Each call works with a smaller problem.
+    
+4. Return values: Results are returned through the chain of function calls.
+    
+5. Termination: Without a suitable base condition, recursion may continue until Python raises a `RecursionError`.
+    
+
+## Conclusion
+
+A recursive function solves a problem by repeatedly calling itself with smaller inputs. In the factorial program, the base condition stops recursion, and the results are multiplied while the function calls return, producing `120` for the factorial of `5`.
+
+Quick memory sequence: Definition → Program → Base Condition → Recursive Call → Returning Results → Characteristics.
+
+
+# Creation and Manipulation of Strings in Python (8 Marks)
+
+## Introduction (1 Mark)
+
+A string in Python is a sequence of characters enclosed within single quotes (`' '`), double quotes (`" "`), or triple quotes (`''' '''` or `""" """`). Strings are used to store and manipulate text. Strings are immutable, meaning their characters cannot be changed directly after creation.
+
+## Main Content
+
+### 1. Creating Strings in Python
+
+Strings can be created in the following ways:
+
+a) Using single quotes
+
+```
+s1 = 'Hello'print(s1)
+```
+
+Output: `Hello`
+
+b) Using double quotes
+
+```
+s2 = "Python Programming"print(s2)
+```
+
+Output: `Python Programming`
+
+c) Using triple quotes for multiline strings
+
+```
+s3 = """Python is easyto learn and use."""print(s3)
+```
+
+Output:
+
+```
+Python is easy
+to learn and use.
+```
+
+### 2. Manipulating Strings
+
+Python provides several operations to manipulate strings.
+
+a) Concatenation: Joins two or more strings using the `+` operator.
+
+```
+a = "Hello"b = " World"print(a + b)
+```
+
+Output: `Hello World`
+
+b) Repetition: Repeats a string using the `*` operator.
+
+```
+print("Hi" * 3)
+```
+
+Output: `HiHiHi`
+
+c) Membership: Checks whether a character or substring exists using `in`.
+
+```
+print("Py" in "Python")
+```
+
+Output: `True`
+
+d) Indexing: Accesses an individual character using its position.
+
+```
+s = "Python"print(s[0])
+```
+
+Output: `P`
+
+e) Slicing: Extracts a portion of a string.
+
+```
+s = "Python"print(s[0:3])
+```
+
+Output: `Pyt`
+
+### 3. Built-in String Functions and Methods
+
+The following six commonly used string functions and methods are described in the textbook.
+
+|Function / Method|Purpose|Example|Output|
+|---|---|---|---|
+|`len()`|Returns the length of a string.|`len("Python")`|`6`|
+|`upper()`|Converts characters to uppercase.|`"Python".upper()`|`PYTHON`|
+|`lower()`|Converts characters to lowercase.|`"PYTHON".lower()`|`python`|
+|`replace()`|Replaces specified text with new text.|`"Hello World".replace("World", "Python")`|`Hello Python`|
+|`split()`|Splits a string into a list of substrings.|`"Hello World".split()`|`['Hello', 'World']`|
+|`strip()`|Removes leading and trailing whitespace.|`" Hello ".strip()`|`Hello`|
+
+Example program demonstrating string methods:
+
+```
+s = "  Python Programming  "print(len(s))print(s.upper())print(s.lower())print(s.replace("Python", "Java"))print(s.split())print(s.strip())
+```
+
+### 4. String Formatting
+
+String formatting is used to insert values into a string. Python supports the `format()` method and f-strings.
+
+```
+name = "John"age = 20print("{} is {} years old".format(name, age))print(f"{name} is {age} years old")
+```
+
+Output:
+
+```
+John is 20 years old
+John is 20 years old
+```
+
+### 5. Immutability of Strings
+
+Strings are immutable, so their characters cannot be modified directly. Operations such as `replace()` create a new string rather than changing the original string.
+
+```
+s = "Python"s = s.replace("P", "J")print(s)
+```
+
+Output: `Jython`
+
+## Conclusion
+
+Python strings can be created using single, double, and triple quotes. They can be manipulated through concatenation, repetition, membership, indexing, slicing, and string methods. Functions and methods such as `len()`, `upper()`, `lower()`, `replace()`, `split()`, and `strip()` make string processing simple and efficient.
+
+Quick memory sequence: Creation → Concatenation → Repetition → Membership → Indexing and Slicing → Six String Functions → Formatting → Immutability.
+
+
+# Inserting a Substring and Counting Characters and Words in Python (8 Marks)
+
+## Introduction (1 Mark)
+
+A substring is a part of an existing string. In Python, strings are immutable, so a substring cannot be inserted by directly modifying the original string. Instead, a new string is created by combining the parts of the original string with the substring at the required position.
+
+## 1. Inserting a Substring into an Existing String
+
+Python uses string slicing and the concatenation (`+`) operator to insert a substring at a specified position.
+
+Syntax:
+
+```
+new_string = old_string[:position] + substring + old_string[position:]
+```
+
+Example:
+
+```
+s = "Python Programming"sub = " Language"pos = 6result = s[:pos] + sub + s[pos:]print(result)
+```
+
+Output:
+
+```
+Python Language Programming
+```
+
+Explanation:
+
+1. `s[:pos]` extracts the characters before the insertion position.
+    
+2. `sub` is the substring to be inserted.
+    
+3. `s[pos:]` extracts the remaining characters from the insertion position.
+    
+4. The `+` operator joins all three parts to create a new string.
+    
+
+## 2. Python Program to Count Characters and Words
+
+The built-in `len()` function counts the total number of characters in a string, including spaces. The `split()` method divides the string into a list of words, and `len()` counts those words.
+
+Program:
+
+```
+text = "Python Programming is easy"characters = len(text)words = len(text.split())print("Number of characters:", characters)print("Number of words:", words)
+```
+
+Output:
+
+```
+Number of characters: 26
+Number of words: 4
+```
+
+### Explanation
+
+1. Input string: The variable `text` stores the sentence.
+    
+2. Character count: `len(text)` counts all characters, including spaces.
+    
+3. Word separation: `text.split()` separates the sentence into words using whitespace.
+    
+4. Word count: `len(text.split())` counts the number of words.
+    
+5. Display: The `print()` statements display both results.
+    
+
+## Conclusion
+
+Python inserts a substring by combining string slicing and concatenation, creating a new string because strings are immutable. The `len()` function counts characters, while `split()` and `len()` together count words.
+
+Quick memory sequence: Slicing → Concatenation → Immutability → `len()` → `split()` → Display results.
